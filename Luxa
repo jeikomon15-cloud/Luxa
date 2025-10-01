@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirigiendo a WhatsApp...</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f2f5;
+      text-align: center;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #25d366;
+    }
+    p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 1rem;
+      color: white;
+      background: #25d366;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #1da851;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Redirigiendo a WhatsApp...</h1>
+    <p>Si no eres redirigido automáticamente, haz clic en el botón:</p>
+    <a id="whatsapp-link" class="btn" href="#">Abrir WhatsApp</a>
+  </div>
+
+  <script>
+    // Número en formato internacional
+    const numero = "573001112233";  // <-- CAMBIA ESTE POR TU NÚMERO
+
+    // Mensaje base
+    let mensaje = "Hola, quiero más información";
+
+    // Revisar si hay parámetros en la URL
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("origen")) {
+      mensaje += `. Vengo desde: ${params.get("origen")}`;
+    }
+
+    // Codificar mensaje
+    const mensajeCodificado = encodeURIComponent(mensaje);
+
+    // URL final de WhatsApp
+    const whatsappURL = `https://wa.me/${numero}?text=${mensajeCodificado}`;
+
+    // Actualizar el botón
+    document.getElementById("whatsapp-link").setAttribute("href", whatsappURL);
+
+    // Redirigir automáticamente en 2 segundos
+    setTimeout(() => {
+      window.location.href = whatsappURL;
+    }, 2000);
+  </script>
+</body>
+</html>
